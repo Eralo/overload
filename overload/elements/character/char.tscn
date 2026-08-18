@@ -1,0 +1,87 @@
+[gd_scene load_steps=6 format=3 uid="uid://dsut0w2acq37u"]
+
+[ext_resource type="Script" uid="uid://c0ra5iy6aoysp" path="res://elements/character/char.gd" id="1_njpxk"]
+[ext_resource type="Script" uid="uid://btpy2mfhusl6n" path="res://elements/character/camera.gd" id="2_hs5vj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hs5vj"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_hs5vj"]
+dof_blur_far_distance = 3.5
+dof_blur_far_transition = 0.5
+dof_blur_near_distance = 2.5
+dof_blur_near_transition = 0.5
+dof_blur_amount = 0.25
+
+[sub_resource type="Compositor" id="Compositor_njpxk"]
+
+[node name="Char" type="Node3D"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025124704, 0)
+script = ExtResource("1_njpxk")
+bobFrequency = 12.0
+bobAmount = 0.05
+bobSmoothness = 10.0
+walkRollAmount = 0.03
+sprintRollAmount = 0.04
+rollCurve = 8
+rollSmoothness = 12.0
+walkImpactAmount = 0.001
+sprintImpactAmount = 0.003
+impactSharpness = 15.0
+maxLookSpeed = 15.0
+lookAcceleration = 3.0
+lookDeceleration = 8.0
+tremorAmount = 0.15
+tremorSpeed = 0.7
+tremorIrregularity = 0.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003479004, 1.0092179, -0.08030641)
+shape = SubResource("CapsuleShape3D_hs5vj")
+
+[node name="head" type="Node3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5299563, -0.23056984)
+
+[node name="holder" type="Node3D" parent="CharacterBody3D/head"]
+
+[node name="pivot" type="Node3D" parent="CharacterBody3D/head/holder"]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/head/holder/pivot"]
+attributes = SubResource("CameraAttributesPractical_hs5vj")
+compositor = SubResource("Compositor_njpxk")
+fov = 45.0
+near = 0.005
+script = ExtResource("2_hs5vj")
+
+[node name="flash" type="SpotLight3D" parent="CharacterBody3D/head/holder/pivot/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.30000007, 1)
+light_color = Color(0.9385361, 0.9459776, 0.8492378, 1)
+light_energy = 10.0
+light_indirect_energy = 10.0
+light_volumetric_fog_energy = 8.0
+light_size = 2.5
+light_specular = 5.01
+shadow_enabled = true
+shadow_bias = 0.2
+distance_fade_enabled = true
+spot_range = 200.0
+spot_attenuation = 0.3
+spot_angle = 18.0
+spot_angle_attenuation = 4.0
+
+[node name="BIGLIGHT" type="SpotLight3D" parent="CharacterBody3D/head/holder/pivot/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.30000007, 1)
+light_color = Color(0.9385361, 0.9459776, 0.8492378, 1)
+light_energy = 100.0
+light_indirect_energy = 10.0
+light_volumetric_fog_energy = 16.0
+light_size = 2.5
+light_specular = 5.01
+shadow_enabled = true
+shadow_bias = 0.2
+distance_fade_enabled = true
+spot_range = 1362.433
+spot_attenuation = 0.3
+spot_angle = 36.145493
+spot_angle_attenuation = 4.0

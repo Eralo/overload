@@ -1,0 +1,70 @@
+[gd_scene load_steps=11 format=3 uid="uid://chst5mhdw1on1"]
+
+[ext_resource type="Script" uid="uid://c0ra5iy6aoysp" path="res://char.gd" id="1_pq8q7"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vho56"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq8q7"]
+albedo_color = Color(0.09803922, 0.32941177, 0.09803922, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pq8q7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vho56"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_vho56"]
+
+[sub_resource type="Sky" id="Sky_pq8q7"]
+sky_material = SubResource("PhysicalSkyMaterial_vho56")
+
+[sub_resource type="Environment" id="Environment_pyidc"]
+background_mode = 2
+background_energy_multiplier = 2.29
+sky = SubResource("Sky_pq8q7")
+sky_custom_fov = 80.0
+ambient_light_color = Color(0.5449743, 0.54497427, 0.54497427, 1)
+glow_enabled = true
+fog_enabled = true
+volumetric_fog_enabled = true
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_vvh5c"]
+
+[sub_resource type="Compositor" id="Compositor_28aoi"]
+
+[node name="Root" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="tempMap" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(10.94804, 0, 0, 0, 1, 0, 0, 0, 13.128479, 0, 0, 0)
+mesh = SubResource("PlaneMesh_vho56")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_pq8q7")
+
+[node name="tempMap2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(2165.4543, 0, 0, 0, 1, 0, 0, 0, 2635.039, 0, 0, 0)
+shape = SubResource("BoxShape3D_pq8q7")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025124704, 0)
+script = ExtResource("1_pq8q7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003479004, 1.0092179, -0.08030641)
+shape = SubResource("CapsuleShape3D_vho56")
+
+[node name="head" type="Node3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5299563, -0.23056984)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/head"]
+fov = 37.849285
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_pyidc")
+camera_attributes = SubResource("CameraAttributesPhysical_vvh5c")
+compositor = SubResource("Compositor_28aoi")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.561708, 0.8273356, 0, -0.8273356, 0.561708, 0, 0, 0)
+light_energy = 0.5
+light_volumetric_fog_energy = 3.0
+light_specular = 0.5

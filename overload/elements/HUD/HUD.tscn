@@ -1,0 +1,252 @@
+[gd_scene load_steps=4 format=3 uid="uid://bwuh2cuitvj34"]
+
+[ext_resource type="Script" uid="uid://ddrqgrpepisqh" path="res://elements/HUD/HUD.gd" id="1_efote"]
+[ext_resource type="Texture2D" uid="uid://dd5qu18wrt2t8" path="res://assets/toppng.com-red-circle-2000x2000.png" id="2_vow1y"]
+
+[sub_resource type="GDScript" id="GDScript_ne771"]
+script/source = "extends RichTextLabel
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Hud" type="CanvasLayer"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_efote")
+
+[node name="topleft" type="Control" parent="Control"]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 50.0
+scale = Vector2(0.8000002, 0.8000002)
+
+[node name="ColorRect" type="ColorRect" parent="Control/topleft"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 15.0
+offset_bottom = 9.0
+scale = Vector2(4.3600006, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect2" type="ColorRect" parent="Control/topleft"]
+layout_mode = 0
+offset_left = 7.3529377
+offset_top = 41.176456
+offset_right = 15.352938
+offset_bottom = 44.176456
+rotation = 4.712389
+scale = Vector2(2.7423558, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect3" type="ColorRect" parent="Control/topleft"]
+layout_mode = 0
+offset_left = 19.852934
+offset_top = 51.47057
+offset_right = 27.852934
+offset_bottom = 54.47057
+rotation = 1.5707964
+scale = Vector2(1.1541191, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect4" type="ColorRect" parent="Control/topleft"]
+layout_mode = 0
+offset_left = 50.73528
+offset_top = 5.882351
+offset_right = 58.73528
+offset_bottom = 8.882351
+scale = Vector2(1.1541191, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="topright" type="Control" parent="Control"]
+anchors_preset = 0
+offset_left = 1142.0
+offset_top = 10.0
+offset_right = 1182.0
+offset_bottom = 50.0
+rotation = 1.5707964
+scale = Vector2(0.8000002, 0.8000002)
+
+[node name="ColorRect" type="ColorRect" parent="Control/topright"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 15.0
+offset_bottom = 9.0
+scale = Vector2(4.3600006, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect2" type="ColorRect" parent="Control/topright"]
+layout_mode = 0
+offset_left = 7.3529377
+offset_top = 41.176456
+offset_right = 15.352938
+offset_bottom = 44.176456
+rotation = 4.712389
+scale = Vector2(2.7423558, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect3" type="ColorRect" parent="Control/topright"]
+layout_mode = 0
+offset_left = 19.852934
+offset_top = 51.47057
+offset_right = 27.852934
+offset_bottom = 54.47057
+rotation = 1.5707964
+scale = Vector2(1.1541191, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect4" type="ColorRect" parent="Control/topright"]
+layout_mode = 0
+offset_left = 50.73528
+offset_top = 5.882351
+offset_right = 58.73528
+offset_bottom = 8.882351
+scale = Vector2(1.1541191, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="botright" type="Control" parent="Control"]
+anchors_preset = 0
+offset_left = 1142.0
+offset_top = 638.0
+offset_right = 1182.0
+offset_bottom = 678.0
+rotation = 3.1415927
+scale = Vector2(0.8000002, 0.8000002)
+
+[node name="ColorRect" type="ColorRect" parent="Control/botright"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 15.0
+offset_bottom = 9.0
+scale = Vector2(4.3600006, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect2" type="ColorRect" parent="Control/botright"]
+layout_mode = 0
+offset_left = 7.3529377
+offset_top = 41.176456
+offset_right = 15.352938
+offset_bottom = 44.176456
+rotation = 4.712389
+scale = Vector2(2.7423558, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect3" type="ColorRect" parent="Control/botright"]
+layout_mode = 0
+offset_left = 19.852934
+offset_top = 51.47057
+offset_right = 27.852934
+offset_bottom = 54.47057
+rotation = 1.5707964
+scale = Vector2(1.1541191, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect4" type="ColorRect" parent="Control/botright"]
+layout_mode = 0
+offset_left = 50.73528
+offset_top = 5.882351
+offset_right = 58.73528
+offset_bottom = 8.882351
+scale = Vector2(1.1541191, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="botleft" type="Control" parent="Control"]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 638.0
+offset_right = 50.0
+offset_bottom = 678.0
+rotation = -1.5707964
+scale = Vector2(0.8000002, 0.8000002)
+
+[node name="ColorRect" type="ColorRect" parent="Control/botleft"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 15.0
+offset_bottom = 9.0
+scale = Vector2(4.3600006, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect2" type="ColorRect" parent="Control/botleft"]
+layout_mode = 0
+offset_left = 7.3529377
+offset_top = 41.176456
+offset_right = 15.352938
+offset_bottom = 44.176456
+rotation = 4.712389
+scale = Vector2(2.7423558, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect3" type="ColorRect" parent="Control/botleft"]
+layout_mode = 0
+offset_left = 19.852934
+offset_top = 51.47057
+offset_right = 27.852934
+offset_bottom = 54.47057
+rotation = 1.5707964
+scale = Vector2(1.1541191, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="ColorRect4" type="ColorRect" parent="Control/botleft"]
+layout_mode = 0
+offset_left = 50.73528
+offset_top = 5.882351
+offset_right = 58.73528
+offset_bottom = 8.882351
+scale = Vector2(1.1541191, 4.3600006)
+color = Color(1, 1, 1, 0.5882353)
+
+[node name="Control" type="Control" parent="Control"]
+anchors_preset = 0
+offset_left = 23.000008
+offset_top = 26.000008
+offset_right = 63.0
+offset_bottom = 66.0
+
+[node name="dot" type="TextureRect" parent="Control/Control"]
+layout_mode = 0
+offset_left = 30.999992
+offset_top = 12.999992
+offset_right = 866.0
+offset_bottom = 848.0
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("2_vow1y")
+
+[node name="REC" type="RichTextLabel" parent="Control/Control"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 12.0
+offset_right = 102.0
+offset_bottom = 52.0
+text = "Rec :"
+
+[node name="timer" type="RichTextLabel" parent="Control/Control"]
+layout_mode = 0
+offset_left = 106.99999
+offset_top = 13.999992
+offset_right = 162.0
+offset_bottom = 53.999992
+text = "0:00:00"
+fit_content = true
+autowrap_mode = 0
+script = SubResource("GDScript_ne771")

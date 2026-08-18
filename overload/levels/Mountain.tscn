@@ -1,0 +1,187 @@
+[gd_scene load_steps=17 format=3 uid="uid://dkfoobx1no8n"]
+
+[ext_resource type="Texture2D" uid="uid://c6depg2ku55tj" path="res://assets/materials/grass/grass_packed/packed_albedo_height.png" id="1_0hm1m"]
+[ext_resource type="Texture2D" uid="uid://doih7mnke6l42" path="res://levels/overload-map.png" id="1_4ayba"]
+[ext_resource type="PackedScene" uid="uid://dsut0w2acq37u" path="res://elements/character/char.tscn" id="2_aopxm"]
+[ext_resource type="Texture2D" uid="uid://cut8qqjis6vgv" path="res://assets/materials/grass/grass_packed/packed_normal_roughness.png" id="2_yif3b"]
+
+[sub_resource type="Gradient" id="Gradient_0hm1m"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_yif3b"]
+noise_type = 2
+frequency = 0.03
+cellular_jitter = 3.0
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 50.0
+domain_warp_fractal_type = 2
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2poh6"]
+noise = SubResource("FastNoiseLite_yif3b")
+color_ramp = SubResource("Gradient_0hm1m")
+seamless = true
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_aabs2"]
+_shader_parameters = {
+&"bias_distance": 3748.8000558616186,
+&"blend_sharpness": 0.5230000248425,
+&"depth_blur": 3.10000004619372,
+&"enable_macro_variation": false,
+&"enable_projection": true,
+&"flat_terrain_normals": false,
+&"macro_variation1": Color(1, 1, 1, 1),
+&"macro_variation2": Color(1, 1, 1, 1),
+&"macro_variation_slope": 0.30000001425,
+&"mipmap_bias": 0.8999999910592,
+&"noise1_angle": 0.0,
+&"noise1_offset": Vector2(0.5, 0.5),
+&"noise1_scale": 0.04,
+&"noise2_scale": 0.0010000000475,
+&"noise_texture": SubResource("NoiseTexture2D_2poh6"),
+&"projection_threshold": 0.499999988824
+}
+world_background = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0hm1m"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_yif3b"]
+generated_type = 1
+height_offset = 0.5
+material_override = SubResource("StandardMaterial3D_0hm1m")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_2poh6"]
+name = "packed_albedo_height"
+albedo_texture = ExtResource("1_0hm1m")
+normal_texture = ExtResource("2_yif3b")
+normal_depth = 0.481
+roughness = 0.005
+uv_scale = 0.306
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_2poh6"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_yif3b")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_2poh6")])
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aopxm"]
+albedo_texture = ExtResource("1_4ayba")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_aabs2"]
+material = SubResource("StandardMaterial3D_aopxm")
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ayba"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_aopxm"]
+material = SubResource("StandardMaterial3D_4ayba")
+size = Vector3(25, 25, 25)
+
+[node name="Mountain" type="Node3D"]
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+data_directory = "res://levels/data"
+material = SubResource("Terrain3DMaterial_aabs2")
+assets = SubResource("Terrain3DAssets_2poh6")
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="schéma" type="MeshInstance3D" parent="."]
+transform = Transform3D(2000, 0, 0, 0, 2000, 0, 0, 0, 2000, 0, -2.5149002, 0)
+visible = false
+transparency = 0.2
+mesh = SubResource("PlaneMesh_aabs2")
+
+[node name="placeholders" type="Node3D" parent="."]
+visible = false
+
+[node name="SPAWN" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.90463, 3.7720413, -491.42282)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="BUNKER" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4024944, 29.422771, -674.7578)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.90169, 4.1527557, -521.0492)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE2" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186.11401, 45.015984, -707.2021)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE3" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 508.76074, 40.163265, -671.76556)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE4" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.913483, 40.163265, -800.0579)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE5" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -263.49518, 3.0458298, -575.94324)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE6" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -224.49518, 3.0458298, -399.94324)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE7" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -312.86176, 6.1415167, -333.71655)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE8" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.879395, 11.191579, -217.11235)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE9" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.77575, 11.191579, -122.48223)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE10" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162.26303, 17.229622, -188.10117)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE11" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 385.5448, 21.241352, -171.83658)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE12" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257.33792, 23.279936, -332.73642)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="PLACE13" type="MeshInstance3D" parent="placeholders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 270.10236, 15.110285, -299.2897)
+mesh = SubResource("BoxMesh_aopxm")
+skeleton = NodePath("")
+
+[node name="Char" parent="." instance=ExtResource("2_aopxm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.8201, 11, -491.57333)

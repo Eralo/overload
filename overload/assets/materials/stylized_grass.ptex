@@ -1,0 +1,491 @@
+{
+	"connections": [
+		{
+			"from": "gradient",
+			"from_port": 0,
+			"to": "blend",
+			"to_port": 0
+		},
+		{
+			"from": "blend_2",
+			"from_port": 0,
+			"to": "blend",
+			"to_port": 1
+		},
+		{
+			"from": "curve",
+			"from_port": 0,
+			"to": "blend_2",
+			"to_port": 0
+		},
+		{
+			"from": "curve_2",
+			"from_port": 0,
+			"to": "blend_2",
+			"to_port": 1
+		},
+		{
+			"from": "blend",
+			"from_port": 0,
+			"to": "tiler",
+			"to_port": 0
+		},
+		{
+			"from": "tiler",
+			"from_port": 0,
+			"to": "colorize",
+			"to_port": 0
+		},
+		{
+			"from": "fbm2",
+			"from_port": 0,
+			"to": "colorize_2",
+			"to_port": 0
+		},
+		{
+			"from": "colorize",
+			"from_port": 0,
+			"to": "blend_3",
+			"to_port": 1
+		},
+		{
+			"from": "colorize_2",
+			"from_port": 0,
+			"to": "quantize",
+			"to_port": 0
+		},
+		{
+			"from": "quantize",
+			"from_port": 0,
+			"to": "blend_3",
+			"to_port": 0
+		},
+		{
+			"from": "blend_3",
+			"from_port": 0,
+			"to": "colorize_3",
+			"to_port": 0
+		},
+		{
+			"from": "colorize_3",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "blend_3",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "normal_map2",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "blend_3",
+			"from_port": 0,
+			"to": "gaussian_blur",
+			"to_port": 0
+		},
+		{
+			"from": "gaussian_blur",
+			"from_port": 0,
+			"to": "normal_map2",
+			"to_port": 0
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "__16429",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_last_target": "Godot/Godot 4 Standard",
+			"export_paths": {
+				"Godot/Godot 4 Standard": "C:/Users/DHN12/Documents/overload/assets/materials/stylized_grass"
+			},
+			"name": "Material",
+			"node_position": {
+				"x": 668.0,
+				"y": -773.0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.5,
+				"emission_energy": 1.0,
+				"flags_transparent": true,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 11.0,
+				"sss": 0.0
+			},
+			"seed_int": 0,
+			"type": "material"
+		},
+		{
+			"name": "tiler",
+			"node_position": {
+				"x": -496.0,
+				"y": -535.0
+			},
+			"parameters": {
+				"fixed_offset": 0.0,
+				"inputs": 0.0,
+				"offset": 0.25,
+				"overlap": 5.0,
+				"rotate": 180.0,
+				"scale": 0.73,
+				"scale_x": 0.6,
+				"scale_y": 0.45,
+				"tx": 113.0,
+				"ty": 109.0,
+				"value": 2.0,
+				"variations": false
+			},
+			"seed_int": 0,
+			"type": "tiler"
+		},
+		{
+			"name": "curve",
+			"node_position": {
+				"x": -1223.0,
+				"y": -291.0
+			},
+			"parameters": {
+				"ax": -0.20317,
+				"ay": -0.227488,
+				"bx": -0.042162,
+				"by": -0.230443,
+				"cx": 0.0,
+				"cy": 0.0,
+				"repeat": 1.0,
+				"width": 0.02
+			},
+			"seed_int": 0,
+			"type": "curve"
+		},
+		{
+			"name": "gradient",
+			"node_position": {
+				"x": -1065.0,
+				"y": -602.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.294678002595901,
+							"g": 0.53125,
+							"pos": 0.255814,
+							"r": 0.424053013324738
+						},
+						{
+							"a": 1.0,
+							"b": 0.144409000873566,
+							"g": 0.203125,
+							"pos": 0.51938,
+							"r": 0.153125002980232
+						}
+					],
+					"type": "Gradient"
+				},
+				"mirror": false,
+				"repeat": 1.0,
+				"rotate": 45.249871
+			},
+			"seed_int": 0,
+			"type": "gradient"
+		},
+		{
+			"name": "blend",
+			"node_position": {
+				"x": -770.0,
+				"y": -533.0
+			},
+			"parameters": {
+				"amount": 1.0,
+				"blend_type": 2.0
+			},
+			"seed_int": 0,
+			"type": "blend"
+		},
+		{
+			"name": "curve_2",
+			"node_position": {
+				"x": -1222.5,
+				"y": -22.0
+			},
+			"parameters": {
+				"ax": -0.21,
+				"ay": -0.25,
+				"bx": -0.042162,
+				"by": -0.230443,
+				"cx": 0.0,
+				"cy": 0.0,
+				"repeat": 1.0,
+				"width": 0.03
+			},
+			"seed_int": 0,
+			"type": "curve"
+		},
+		{
+			"name": "blend_2",
+			"node_position": {
+				"x": -907.999938964844,
+				"y": -168.0
+			},
+			"parameters": {
+				"amount": 1.0,
+				"blend_type": 2.0
+			},
+			"seed_int": 0,
+			"type": "blend"
+		},
+		{
+			"name": "colorize",
+			"node_position": {
+				"x": -211.0,
+				"y": -541.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0903630033135414,
+							"g": 0.164061993360519,
+							"pos": 0.0,
+							"r": 0.125485002994537
+						},
+						{
+							"a": 1.0,
+							"b": 0.111359000205994,
+							"g": 0.320311993360519,
+							"pos": 0.181818,
+							"r": 0.254487007856369
+						},
+						{
+							"a": 1.0,
+							"b": 0.158935993909836,
+							"g": 0.484375,
+							"pos": 0.281818,
+							"r": 0.390302985906601
+						},
+						{
+							"a": 1.0,
+							"b": 0.447632014751434,
+							"g": 0.753906011581421,
+							"pos": 0.681818,
+							"r": 0.620096981525421
+						},
+						{
+							"a": 1.0,
+							"b": 0.654572010040283,
+							"g": 0.941406011581421,
+							"pos": 1.0,
+							"r": 0.777821004390717
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "fbm2",
+			"node_position": {
+				"x": -686.129455566406,
+				"y": -955.0
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 4.0,
+				"noise": 2.0,
+				"offset": 0.0,
+				"persistence": 0.5,
+				"scale_x": 6.0,
+				"scale_y": 6.0
+			},
+			"seed_int": 0,
+			"type": "fbm2"
+		},
+		{
+			"name": "colorize_2",
+			"node_position": {
+				"x": -395.0,
+				"y": -958.129455566406
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.0359500013291836,
+							"g": 0.0485070012509823,
+							"pos": 0.0,
+							"r": 0.0742190033197403
+						},
+						{
+							"a": 1.0,
+							"b": 0.220458999276161,
+							"g": 0.269176006317139,
+							"pos": 0.290909,
+							"r": 0.335938006639481
+						},
+						{
+							"a": 1.0,
+							"b": 0.140563994646072,
+							"g": 0.19140599668026,
+							"pos": 0.554545,
+							"r": 0.14096100628376
+						},
+						{
+							"a": 1.0,
+							"b": 0.254088997840881,
+							"g": 0.359375,
+							"pos": 1.0,
+							"r": 0.29932901263237
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "blend_3",
+			"node_position": {
+				"x": 55.7410316467285,
+				"y": -766.611511230469
+			},
+			"parameters": {
+				"amount": 0.25,
+				"blend_type": 0.0
+			},
+			"seed_int": 0,
+			"type": "blend"
+		},
+		{
+			"generic_size": 1,
+			"name": "quantize",
+			"node_position": {
+				"x": -140.0,
+				"y": -955.0
+			},
+			"parameters": {
+				"steps": 8.0
+			},
+			"seed_int": 0,
+			"type": "quantize"
+		},
+		{
+			"name": "normal_map2",
+			"node_position": {
+				"x": 340.0,
+				"y": -426.0
+			},
+			"parameters": {
+				"buffer": 1.0,
+				"param2": 0.0,
+				"size": 10.0,
+				"strength": 0.2
+			},
+			"seed_int": 0,
+			"type": "normal_map2"
+		},
+		{
+			"name": "colorize_3",
+			"node_position": {
+				"x": 365.0,
+				"y": -679.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.949218988418579,
+							"g": 0.949218988418579,
+							"pos": 0.218182,
+							"r": 0.949218988418579
+						},
+						{
+							"a": 1.0,
+							"b": 0.320311993360519,
+							"g": 0.320311993360519,
+							"pos": 0.345455,
+							"r": 0.320311993360519
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "gaussian_blur",
+			"node_position": {
+				"x": 64.0,
+				"y": -426.0
+			},
+			"parameters": {
+				"param0": 9.0,
+				"param1": 2.0,
+				"param2": 0.0,
+				"param3": false
+			},
+			"seed_int": 0,
+			"type": "gaussian_blur"
+		},
+		{
+			"color": {
+				"a": 1.0,
+				"b": 0.0,
+				"g": 0.0,
+				"r": 0.0,
+				"type": "Color"
+			},
+			"name": "comment",
+			"node_position": {
+				"x": -365.201232910156,
+				"y": -1291.35290527344
+			},
+			"parameters": {},
+			"seed_int": 0,
+			"size": {
+				"x": 300.0,
+				"y": 200.0
+			},
+			"text": "https://www.materialmaker.org/material?id=368\n\nCC0, free to use.",
+			"title": "Comment",
+			"type": "comment"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "UklGRpIFAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDgg2AIAALAOAJ0BKjAAMAA+gS6SR6UiIaE1XV1QoBAJQBXllXk3/9G7aW5dm0UpOinNCtSab5D3ty4LXvq7fPkf5cmdt87LJIzVp09bz889QZJBvyQc2CT8HgOJ8H87Ac97YIbhABrHUkffKkAnwb0icN70WWsGe9ljcTwh/K1/Ii5NcAD+/wlRIGSHPwxTxf4Y4sXrtEsTk/5a3VFw4kaDLY4qzPOfh+I0LN+xbcSzOskxoT8HywvF98bDSNgflWjGpc7vUzIArAM5rS1P2W1HkxwghQstvvtmL54lc5rkiZhvYCO+2Bt+m952rtyJGQxKvwPl+Hbp/CU7VaK2PRBYwSkQGUTZobQlhDxUv2uiDThbFS2/KVcRdZzGWwr1H1xz7xWcHR66XJkfxem+U+eCZ2j+PvStQhaVgNPcmuLmkr91dKmLaNIBGM4e/uaz6mLcgl6put203wRuZZjPdANKl6h/kTpjbxS9dKT4dfRidzleo/ZFd/dOWjl+TT0t+N75FciyRlkBcxVag/4ZxL7HNYkL0CNHjHdnm/slJy0Da28oK1VanKQAsI1p52CjuuldzE/b35H+9DFpae+Zn3Y99SjCLjciKOyeyQMUZfFu75prfQM9e1+FZoU2s8mtN9RaHS05N0jADlsCvbUcdaMtdfEFMk+OeSbXLtDDLThZCG8KwQwHoEgeCUhZEI/21kvpkrnW/4v+XXNUgFZKCECGdQMZ9dopjyyByzSbSYHtqFB4wpQ+RNCM/ollNlN/BPzN8ZfjuC+v54LiGfMdqnClcgPuizxpaM4nacKh7H3DsV1hlUSo+fAHFZrvjEdgV3avyW/yP18P45DqP2h73vAyhUrqWpArqi7gUhLkl11sCZnWsT4a5wMAgEI8Iu1PlzpZPPCzcJqCOtwIThozLDhqjzEsJoU+dZV7wxHgKJJA9HMTzkCW3z4aHNcykKiVkLgc2YC21A8hr9YwNAAA",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

@@ -1,0 +1,86 @@
+[gd_scene load_steps=9 format=3 uid="uid://chst5mhdw1on1"]
+
+[ext_resource type="Texture2D" uid="uid://dijo0g3lidjeg" path="res://assets/NightSkyHDRI001_2K_HDR.exr" id="1_udnaf"]
+[ext_resource type="PackedScene" uid="uid://dsut0w2acq37u" path="res://elements/character/char.tscn" id="2_04hsl"]
+[ext_resource type="PackedScene" uid="uid://dkfoobx1no8n" path="res://levels/Mountain.tscn" id="3_u2si6"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_vvh5c"]
+panorama = ExtResource("1_udnaf")
+energy_multiplier = 3.0
+
+[sub_resource type="Sky" id="Sky_pq8q7"]
+sky_material = SubResource("PanoramaSkyMaterial_vvh5c")
+radiance_size = 5
+
+[sub_resource type="Environment" id="Environment_pyidc"]
+background_mode = 2
+background_color = Color(0.11004671, 0.16465673, 0.26580173, 1)
+sky = SubResource("Sky_pq8q7")
+sky_custom_fov = 45.0
+ambient_light_source = 2
+ambient_light_color = Color(0.14497492, 0.1862022, 0.29747888, 1)
+ambient_light_energy = 0.2
+tonemap_mode = 2
+tonemap_exposure = 0.9
+tonemap_white = 7.5
+glow_enabled = true
+glow_levels/1 = 3.0
+glow_normalized = true
+glow_bloom = 0.05
+glow_hdr_threshold = 0.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(1.504086e-07, 0, 0.15702274, 1)
+fog_light_energy = 0.3
+fog_density = 3.0
+fog_sky_affect = 0.8
+fog_depth_curve = 0.77644867
+fog_depth_begin = 0.0
+fog_depth_end = 150.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.15
+volumetric_fog_albedo = Color(0, 5.4147094e-08, 0.17081496, 1)
+volumetric_fog_emission = Color(0.30545974, 0.24197954, 0.12143586, 1)
+volumetric_fog_emission_energy = 0.15
+volumetric_fog_gi_inject = 0.2
+volumetric_fog_anisotropy = 0.4
+volumetric_fog_length = 50.0
+volumetric_fog_detail_spread = 2.639016
+volumetric_fog_ambient_inject = 1.0
+volumetric_fog_sky_affect = 0.8
+volumetric_fog_temporal_reprojection_amount = 0.5
+adjustment_enabled = true
+adjustment_brightness = 0.85
+adjustment_contrast = 1.25
+adjustment_saturation = 0.95
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_vvh5c"]
+frustum_near = 0.005
+
+[sub_resource type="Compositor" id="Compositor_28aoi"]
+
+[node name="Root" type="Node3D"]
+
+[node name="Char" parent="." instance=ExtResource("2_04hsl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.82, 11, -491.573)
+
+[node name="Mountain" parent="." instance=ExtResource("3_u2si6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -385.4568)
+
+[node name="Env" type="Node3D" parent="."]
+visible = false
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env"]
+transform = Transform3D(1, 0, 0, 0, 0.561708, 0.8273356, 0, -0.8273356, 0.561708, 0, 0, 0)
+light_color = Color(0.47328705, 0.55270046, 0.6558733, 1)
+light_energy = 0.3
+light_indirect_energy = 10.0
+light_volumetric_fog_energy = 3.0
+light_angular_distance = 15.0
+light_specular = 7.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env"]
+environment = SubResource("Environment_pyidc")
+camera_attributes = SubResource("CameraAttributesPhysical_vvh5c")
+compositor = SubResource("Compositor_28aoi")

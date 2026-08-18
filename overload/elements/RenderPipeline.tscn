@@ -1,0 +1,141 @@
+[gd_scene load_steps=8 format=3 uid="uid://c3aoy567gs1sa"]
+
+[ext_resource type="PackedScene" uid="uid://bwuh2cuitvj34" path="res://elements/HUD/HUD.tscn" id="1_2pl4a"]
+[ext_resource type="PackedScene" uid="uid://chst5mhdw1on1" path="res://elements/level.tscn" id="1_u11c0"]
+[ext_resource type="Script" uid="uid://cgms4cohvdrav" path="res://elements/renderPipeline.gd" id="1_xxcvc"]
+[ext_resource type="PackedScene" uid="uid://dxcr4c5t2evhk" path="res://elements/HUD/cameraFX.tscn" id="2_32st4"]
+[ext_resource type="Shader" uid="uid://ch10aynxx38wy" path="res://elements/HUD/glitchs.gdshader" id="3_32st4"]
+[ext_resource type="Script" uid="uid://qoaheqkqe5kt" path="res://elements/HUD/glitchFX.gd" id="6_ihwwu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ej1h2"]
+shader = ExtResource("3_32st4")
+shader_parameter/persistence_amount = 0.0
+shader_parameter/persistence_brightness = 1.0
+shader_parameter/melt_amount = 0.0
+shader_parameter/melt_distance = 0.04
+shader_parameter/melt_columns = 45.0
+shader_parameter/melt_speed = 1.0
+shader_parameter/rollback_amount = 0.0
+shader_parameter/rollback_flicker_amount = 0.0
+shader_parameter/rollback_flicker_speed = 10.0
+shader_parameter/rollback_flicker_randomness = 0.5
+shader_parameter/rollback_flicker_duty = 0.5
+shader_parameter/channel_shift_amount = 0.0
+shader_parameter/channel_shift_pixels = 4.0
+shader_parameter/noise_amount = 0.0
+shader_parameter/noise_strength = 0.25
+shader_parameter/noise_block_size = 8.0
+shader_parameter/noise_density = 0.08
+shader_parameter/noise_fps = 16.0
+shader_parameter/liquid_melt_amount = 0.0
+shader_parameter/liquid_melt_columns = 55.0
+shader_parameter/liquid_melt_density = 0.45
+shader_parameter/liquid_melt_length = 0.22
+shader_parameter/liquid_melt_pull = 0.08
+shader_parameter/liquid_melt_width_jitter = 1.0
+shader_parameter/liquid_melt_speed = 0.8
+shader_parameter/liquid_melt_smear = 5.0
+shader_parameter/bleed_amount = 0.0
+shader_parameter/bleed_length = 0.08
+shader_parameter/bleed_distortion = 0.025
+shader_parameter/bleed_noise_scale = 18.0
+shader_parameter/bleed_noise_speed = 1.2
+shader_parameter/bleed_difference_threshold = 0.06
+shader_parameter/bleed_difference_softness = 0.2
+shader_parameter/bleed_static = 0.12
+shader_parameter/bleed_vertical_bias = 0.35
+
+[node name="RenderPipeline" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xxcvc")
+
+[node name="GameView" type="SubViewport" parent="."]
+
+[node name="Root" parent="GameView" instance=ExtResource("1_u11c0")]
+
+[node name="ScreenFXView" type="SubViewport" parent="."]
+disable_3d = true
+render_target_update_mode = 4
+
+[node name="Input" type="TextureRect" parent="ScreenFXView"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="CopyInput" type="BackBufferCopy" parent="ScreenFXView"]
+copy_mode = 2
+
+[node name="CameraFx" parent="ScreenFXView" instance=ExtResource("2_32st4")]
+
+[node name="Hud" parent="ScreenFXView" instance=ExtResource("1_2pl4a")]
+
+[node name="HistoryView" type="SubViewport" parent="."]
+disable_3d = true
+render_target_update_mode = 0
+
+[node name="Input" type="TextureRect" parent="HistoryView"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="RollbackView" type="SubViewport" parent="."]
+disable_3d = true
+render_target_update_mode = 0
+
+[node name="Input" type="TextureRect" parent="RollbackView"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="GlitchView" type="SubViewport" parent="."]
+disable_3d = true
+render_target_update_mode = 4
+
+[node name="Input" type="TextureRect" parent="GlitchView"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="CopyInput" type="BackBufferCopy" parent="GlitchView"]
+copy_mode = 2
+
+[node name="GlitchFx" type="ColorRect" parent="GlitchView"]
+material = SubResource("ShaderMaterial_ej1h2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_ihwwu")
+
+[node name="Out" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
